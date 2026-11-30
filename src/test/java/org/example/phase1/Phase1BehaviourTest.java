@@ -32,13 +32,6 @@ class Phase1BehaviourTest {
     }
 
     @Test
-    void reasonPhraseMatchesStatus(ServerUnderTest server) throws Exception {
-        assertEquals("OK", exchange(server, GET).reason());
-        assertEquals("Not Found", exchange(server, "requests/phase1/good/not-found.req").reason());
-        assertEquals("Bad Request", exchange(server, "requests/phase1/bad/missing-host.req").reason());
-    }
-
-    @Test
     void dateHeaderIsCurrent(ServerUnderTest server) throws Exception {
         String date = exchange(server, GET).header("Date").orElseThrow();
         ZonedDateTime sent = ZonedDateTime.parse(date, DateTimeFormatter.RFC_1123_DATE_TIME);

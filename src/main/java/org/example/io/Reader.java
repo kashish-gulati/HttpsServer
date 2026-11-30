@@ -48,7 +48,7 @@ public class Reader {
         elStart=readPointer+1;
         while(readPointer<rll && headBytes[++readPointer]!=CR && headBytes[++readPointer]!=LF);
         String httpVersion = new String(headBytes,elStart,readPointer-elStart, StandardCharsets.US_ASCII);
-        while(headBytes[++readPointer]==CR && headBytes[++readPointer]==LF);
+        while(headBytes[++readPointer]==CR || headBytes[++readPointer]==LF);
         readPointer--;
         Map<String, String> headers = readHeaders(headBytes,readPointer,rll);
 
@@ -99,5 +99,11 @@ public class Reader {
         return headers;
 
     }
+
+//    private int[] getNextLine(byte[] headBytes, int readPointer, int headSize) {
+//        int elStart;
+//        int elEnd;
+//        while(readPointer<rll && headBytes[++readPointer]!=CR && headBytes[++readPointer]!=LF);
+//    }
 
 }

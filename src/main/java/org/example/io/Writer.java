@@ -23,9 +23,16 @@ public class Writer {
     }
 
     public void send(Response response) throws IOException {
-        if(response==null) return;
-        sendResponseHead(response.getHead());
-        //todo:send body
+        if(response!=null) {
+            sendResponseHead(response.getHead());
+            if(response.getBody() != null) {
+                sendResponseBody(response.getBody());
+            }
+        }
+    }
+
+    private void sendResponseBody(String body) throws IOException {
+        out.write(body.getBytes(StandardCharsets.UTF_8));
     }
 
     private void sendResponseHead(ResponseHead responseHead) throws IOException {

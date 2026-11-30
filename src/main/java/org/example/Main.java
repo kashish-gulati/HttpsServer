@@ -1,5 +1,6 @@
 package org.example;
 
+import org.example.exception.HttpException;
 import org.example.io.Reader;
 import org.example.io.Writer;
 
@@ -23,6 +24,8 @@ public class Main {
                 Writer rw = new Writer(s.getInputStream(), s.getOutputStream());
                 try {
                     rw.send(server.respond(reader.receive()));
+//                } catch(HttpException e) {
+//                    rw.send(e.getErrorResponse());
                 } catch(Exception e) {
                     e.printStackTrace();
                 }

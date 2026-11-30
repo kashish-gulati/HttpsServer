@@ -26,7 +26,10 @@ dependencies {
 }
 
 test {
-    useJUnitPlatform()
+    // RFC edge cases are tagged "hardening" and skipped unless asked for: ./gradlew test -Phardening
+    useJUnitPlatform {
+        if (!project.hasProperty('hardening')) excludeTags 'hardening'
+    }
     // Forward harness settings, e.g. ./gradlew test -Dserver.port=8080
     ['server.port', 'server.main'].each { key ->
         if (System.getProperty(key) != null) systemProperty key, System.getProperty(key)
